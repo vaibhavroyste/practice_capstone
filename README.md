@@ -13,6 +13,9 @@ practice_capstone/
 ├── Logistics_Operations_RAG_Assistant_VAJRA.ipynb  # Completed & executed solution notebook (Group: vajra)
 ├── STARTER_Logistics_Operations_RAG_Assistant_Starter.ipynb # Original starter notebook (untouched)
 ├── RAG Assignment-Logistics Operations Assistant.pdf # Assignment brief & rubric (100 marks)
+├── requirements.txt                              # Cross-platform dependencies (PEP 508 Intel Mac pins)
+├── .env.example                                  # Safe template for optional GOOGLE_API_KEY
+├── report.md                                     # Full checkpoint mapping (5.1 & 5) and test results
 ├── README.md                                     # This guide
 ├── chroma_db/                                    # Generated at runtime (rebuilt cleanly on run; do not commit)
 └── dataset/                                      # 10 documents across 8 folders (9 .md, 1 .pdf)
@@ -41,20 +44,18 @@ practice_capstone/
   ```
 - **Git / Jupyter** (VS Code Jupyter extension or `jupyter lab` / `notebook`)
 
-### 1. Create a virtual environment & install packages
+### 1. Create a virtual environment & install packages (`requirements.txt`)
+
+All dependencies are listed in [requirements.txt](requirements.txt) using PEP 508 platform markers so one file works across macOS Intel, Apple Silicon, Linux/WSL, and Windows.
 
 #### macOS — Intel (`x86_64`)
-PyPI stopped publishing `torch > 2.2.2` wheels for Intel Macs, and `bcrypt 5.x` lacks `x86_64` wheels (requiring Rust to build). Use these pinned installs:
+PyPI stopped publishing `torch > 2.2.2` wheels for Intel Macs, and `bcrypt 5.x` lacks `x86_64` wheels (requiring Rust to build). `requirements.txt` automatically applies the compatible Intel Mac pins; pass `--only-binary=bcrypt` so pip grabs the prebuilt wheel:
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install pandas matplotlib tqdm pypdf nltk scikit-learn ipykernel
-pip install --only-binary=bcrypt "bcrypt<5" "numpy<2" "pandas<3" \
-  "transformers<4.50" "sentence-transformers<4" "huggingface-hub<1.0" \
-  -U langchain langchain-core langchain-community \
-  langchain-text-splitters langchain-huggingface langchain-chroma langchain-ollama
+pip install --only-binary=bcrypt -r requirements.txt
 ```
 
 #### macOS — Apple Silicon (`arm64`) & Linux / WSL (Ubuntu)
@@ -62,10 +63,7 @@ pip install --only-binary=bcrypt "bcrypt<5" "numpy<2" "pandas<3" \
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install pandas matplotlib tqdm pypdf nltk scikit-learn ipykernel
-pip install -U langchain langchain-core langchain-community \
-  langchain-text-splitters langchain-huggingface langchain-chroma \
-  sentence-transformers langchain-ollama
+pip install -r requirements.txt
 ```
 
 > **WSL tip:** Keep the repo inside your WSL filesystem (e.g., `~/practice_capstone`) for faster Chroma/SQLite I/O than `/mnt/c/...`. If Ollama runs on the Windows host instead of inside WSL, either install Ollama directly inside WSL or configure `OLLAMA_HOST` to point to the Windows host address.
@@ -75,10 +73,7 @@ pip install -U langchain langchain-core langchain-community \
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
-pip install pandas matplotlib tqdm pypdf nltk scikit-learn ipykernel
-pip install -U langchain langchain-core langchain-community `
-  langchain-text-splitters langchain-huggingface langchain-chroma `
-  sentence-transformers langchain-ollama
+pip install -r requirements.txt
 ```
 *(If PowerShell blocks script activation, run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once, or use Command Prompt: `.venv\Scripts\activate.bat`.)*
 
