@@ -1,0 +1,18 @@
+# Python environments
+.venv/
+venv/
+
+# Secrets (keep safe template)
+.env
+.env.*
+!.env.example
+
+# Generated vector database & Python/Jupyter caches
+chroma_db/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# OS metadata
+.DS_Store
+Thumbs.db

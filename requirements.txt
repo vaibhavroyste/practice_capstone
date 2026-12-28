@@ -1,0 +1,45 @@
+# Logistics Operations RAG Assistant — Cross-Platform Requirements
+# Recommended Python: 3.11 or 3.12
+#
+# Standard install (macOS Apple Silicon, Linux/WSL, Windows):
+#   pip install -r requirements.txt
+#
+# macOS Intel (x86_64) install (avoids building bcrypt from source via Rust):
+#   pip install --only-binary=bcrypt -r requirements.txt
+#
+# Optional Gemini BYOK provider (uncomment only if switching LLM_PROVIDER = "gemini"):
+#   langchain-google-genai
+
+# --- Core data, plotting, PDF, NLP & notebook ---
+matplotlib
+tqdm
+pypdf
+nltk
+scikit-learn
+ipykernel
+python-dotenv
+
+# --- macOS Intel (x86_64) compatibility pins ---
+# PyPI stopped publishing torch > 2.2.2 wheels for Intel Macs; NumPy 1.x, pandas 2.x,
+# transformers < 4.50, sentence-transformers < 4, and bcrypt < 5 keep the stack compatible.
+numpy<2; platform_system == "Darwin" and platform_machine == "x86_64"
+pandas<3; platform_system == "Darwin" and platform_machine == "x86_64"
+bcrypt<5; platform_system == "Darwin" and platform_machine == "x86_64"
+transformers<4.50; platform_system == "Darwin" and platform_machine == "x86_64"
+sentence-transformers<4; platform_system == "Darwin" and platform_machine == "x86_64"
+huggingface-hub<1.0; platform_system == "Darwin" and platform_machine == "x86_64"
+
+# --- Default versions for Apple Silicon, Linux/WSL & Windows ---
+numpy; platform_system != "Darwin" or platform_machine != "x86_64"
+pandas; platform_system != "Darwin" or platform_machine != "x86_64"
+sentence-transformers; platform_system != "Darwin" or platform_machine != "x86_64"
+
+# --- LangChain, embeddings, ChromaDB & Ollama ---
+langchain
+langchain-core
+langchain-community
+langchain-text-splitters
+langchain-huggingface
+langchain-chroma
+langchain-ollama
+chromadb
