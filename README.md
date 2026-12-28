@@ -107,25 +107,24 @@ python -c "import nltk; nltk.download('stopwords')"
 
 ### 4. Running on Google Colab
 
+The notebook now **auto-detects Google Colab** (`IN_COLAB`) and automatically installs missing packages (from `requirements.txt` if present, or inline — no manual cell edits needed, and no effect on local runs).
+
 1. **Get the notebook and `dataset/` folder into Colab** (keep the 8 subfolders intact beside the notebook):
    - **Recommended (clone the repo in a new top cell):**
      ```python
      !git clone https://github.com/vaibhavroyste/practice_capstone.git
      %cd practice_capstone
      ```
-   - **Or upload manually:** open `Logistics_Operations_RAG_Assistant_VAJRA.ipynb` in Colab, upload `requirements.txt` and a zipped copy of `dataset/`, and run `!unzip -q dataset.zip -d /content/` so `/content/dataset/` sits beside the notebook.
-2. **Install dependencies** (Colab runs Linux, so PEP 508 Intel Mac pins are skipped automatically):
-   ```python
-   !pip install -q -r requirements.txt
-   !pip install -U -q langchain-google-genai
-   ```
-3. **Configure Gemini BYOK (recommended on Colab — Ollama is not pre-installed):**
-   - Click the **key icon (`Secrets`)** in the left sidebar, add **`GOOGLE_API_KEY`**, and toggle **Notebook access** **ON**.
-   - In the **Configuration** cell, comment out `LLM_PROVIDER = "ollama"` and uncomment `LLM_PROVIDER = "gemini"`.
-   - Uncomment the **Colab-only** cell directly below the Configuration cell so it loads `userdata.get("GOOGLE_API_KEY")`.
-4. **Run:** Click **Runtime → Run all**. (For Colab GPU runtimes, you may optionally set `EMBEDDING_DEVICE = "cuda"` in the Configuration cell; `"cpu"` also works fast on this 10-document dataset.)
+   - **Or upload manually:** open `Logistics_Operations_RAG_Assistant_VAJRA.ipynb` in Colab and upload `dataset/` (e.g., upload `dataset.zip` and run `!unzip -q dataset.zip -d /content/` so `/content/dataset/` sits beside the notebook). Uploading `requirements.txt` is optional on Colab — the install cell falls back to installing the required packages inline.
+2. **Choose your LLM on Colab:**
+   - **Gemini BYOK (recommended — Ollama is not pre-installed on Colab):**
+     - Click the **key icon (`Secrets`)** in the left sidebar, add **`GOOGLE_API_KEY`**, and toggle **Notebook access** **ON**.
+     - In the **Configuration** cell, comment out `LLM_PROVIDER = "ollama"` and uncomment `LLM_PROVIDER = "gemini"`.
+     - The **Colab-only Secrets** cell and `langchain-google-genai` installation both run automatically.
+   - **Local Ollama (optional):** if you leave `LLM_PROVIDER = "ollama"` on Colab without an active server at `localhost:11434`, `build_llm()` raises a clear message telling you to either switch to Gemini or install/start Ollama (`ollama serve` + `ollama pull llama3.2:3b`).
+3. **Run:** Click **Runtime → Run all**. (On Colab GPU runtimes, you may optionally set `EMBEDDING_DEVICE = "cuda"`; `"cpu"` is already fast on this 10-document dataset.)
 
-*(Reminder: if saving the Colab copy for submission, switch `LLM_PROVIDER` back to `"ollama"` only if required by your grader, and make sure no API key ever appears in cell code or outputs.)*
+*(Reminder: keep API keys out of cell code and outputs before submitting.)*
 
 ---
 
