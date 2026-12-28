@@ -1,6 +1,6 @@
 # Logistics Operations RAG Assistant (`vajra`)
 
-Cross-platform **Retrieval-Augmented Generation (RAG)** assistant built for **AeroVelo Logistics Global** operational documents (`dataset/`), completed in [Logistics_Operation_RAG_vajra.ipynb](Logistics_Operation_RAG_vajra.ipynb).
+Cross-platform **Retrieval-Augmented Generation (RAG)** assistant built for **AeroVelo Logistics Global** operational documents (`dataset/`), completed in [Logistics_Operations_RAG_Assistant_VAJRA.ipynb](Logistics_Operations_RAG_Assistant_VAJRA.ipynb).
 
 The notebook loads and cleans 10 Markdown/PDF documents, runs exploratory analysis, splits content into overlapping chunks, builds a persistent Chroma vector database with `sentence-transformers/all-MiniLM-L6-v2`, answers questions using a grounded LangChain LCEL pipeline (default local **Ollama `llama3.2:3b`**, with one-line **BYOK Gemini API** switching), and evaluates retrieval, answer similarity, and unsupported-query handling.
 
@@ -10,8 +10,8 @@ The notebook loads and cleans 10 Markdown/PDF documents, runs exploratory analys
 
 ```text
 practice_capstone/
-├── Logistics_Operation_RAG_vajra.ipynb           # Completed & executed solution notebook (Group: vajra)
-├── Logistics_Operations_RAG_Assistant_Starter.ipynb  # Original starter notebook (untouched)
+├── Logistics_Operations_RAG_Assistant_VAJRA.ipynb  # Completed & executed solution notebook (Group: vajra)
+├── STARTER_Logistics_Operations_RAG_Assistant_Starter.ipynb # Original starter notebook (untouched)
 ├── RAG Assignment-Logistics Operations Assistant.pdf # Assignment brief & rubric (100 marks)
 ├── README.md                                     # This guide
 ├── chroma_db/                                    # Generated at runtime (rebuilt cleanly on run; do not commit)
@@ -95,7 +95,7 @@ python -c "import nltk; nltk.download('stopwords')"
    ```bash
    pip install -U langchain-google-genai
    ```
-2. In the **Configuration** cell of `Logistics_Operation_RAG_vajra.ipynb`, comment out Ollama and uncomment Gemini:
+2. In the **Configuration** cell of `Logistics_Operations_RAG_Assistant_VAJRA.ipynb`, comment out Ollama and uncomment Gemini:
    ```python
    # LLM_PROVIDER = "ollama"
    LLM_PROVIDER = "gemini"
@@ -123,7 +123,7 @@ python -c "import pandas, numpy, matplotlib, tqdm, pypdf, nltk, sklearn, torch, 
 ```
 
 ### Cross-Platform Notebook Test Checklist (macOS / Windows / Linux-WSL)
-1. Open [Logistics_Operation_RAG_vajra.ipynb](Logistics_Operation_RAG_vajra.ipynb) with kernel **`Python (practice_capstone)`**.
+1. Open [Logistics_Operations_RAG_Assistant_VAJRA.ipynb](Logistics_Operations_RAG_Assistant_VAJRA.ipynb) with kernel **`Python (practice_capstone)`**.
 2. Click **Restart Kernel & Run All Cells**.
 3. Verify each checkpoint passes:
    - [ ] **Config cell** prints the right OS (`Darwin` / `Windows` / `Linux`), Python version, `LLM Provider`, and `Exists: True` for `dataset`.
@@ -140,7 +140,7 @@ python -c "import pandas, numpy, matplotlib, tqdm, pypdf, nltk, sklearn, torch, 
 - **`TqdmWarning: IProgress not found`:** Cosmetic only (occurs when `ipywidgets` isn't installed). Safe to ignore or run `pip install ipywidgets`.
 - **Ollama connection error:** Ensure the Ollama service is running (`ollama serve` or launch the desktop app) and `llama3.2:3b` is pulled (`ollama list`).
 - **`kernels` pip conflict warning on Intel macOS:** Harmless leftover from resolving `transformers 5.x` before pinning `transformers<4.50` / `huggingface-hub<1.0`; it is unused by this notebook.
-- **Submission filename:** The PDF brief suggests `Logisitic_Operation_RAG <your_group_name>.ipynb` (containing a typo for `Logistics`). This repo uses `Logistics_Operation_RAG_vajra.ipynb` to avoid spaces/typos; rename only if your submission portal requires the literal prefix.
+- **Submission filename:** The PDF brief suggests `Logisitic_Operation_RAG <your_group_name>.ipynb` (containing a typo for `Logistics`). This repo uses `Logistics_Operations_RAG_Assistant_VAJRA.ipynb` to match the starter naming convention; rename only if your submission portal requires the literal prefix.
 
 ---
 

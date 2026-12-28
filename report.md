@@ -1,6 +1,6 @@
 # Logistics Operations RAG Assistant — Verification & Test Report (`vajra`)
 
-- **Notebook:** [Logistics_Operation_RAG_vajra.ipynb](Logistics_Operation_RAG_vajra.ipynb) (`68` total cells: `28` executed runnable code cells, `0` errors, `4` inline charts; original starter notebook untouched)
+- **Notebook:** [Logistics_Operations_RAG_Assistant_VAJRA.ipynb](Logistics_Operations_RAG_Assistant_VAJRA.ipynb) (`68` total cells: `28` executed runnable code cells, `0` errors, `4` inline charts; original starter notebook untouched)
 - **Assignment Brief:** [RAG Assignment-Logistics Operations Assistant.pdf](RAG%20Assignment-Logistics%20Operations%20Assistant.pdf) (`100` marks total)
 - **Verified Environment:** macOS `Darwin (x86_64)`, Python `3.12.10`, kernel `Python (practice_capstone)`
 - **Stack:** `sentence-transformers/all-MiniLM-L6-v2` (CPU, normalized), persistent ChromaDB `1.5.9` (`chroma_db/`, collection `logistics_rag`), default LLM Ollama `llama3.2:3b` (`temperature=0`, `k=4`), optional BYOK Gemini toggle (`GOOGLE_API_KEY` via env var, `.env`, Colab Secrets, or `getpass`)
