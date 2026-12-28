@@ -105,6 +105,28 @@ python -c "import nltk; nltk.download('stopwords')"
 
 > **Never commit `.env`, API keys, or `chroma_db/`** to version control.
 
+### 4. Running on Google Colab
+
+1. **Get the notebook and `dataset/` folder into Colab** (keep the 8 subfolders intact beside the notebook):
+   - **Recommended (clone the repo in a new top cell):**
+     ```python
+     !git clone https://github.com/vaibhavroyste/practice_capstone.git
+     %cd practice_capstone
+     ```
+   - **Or upload manually:** open `Logistics_Operations_RAG_Assistant_VAJRA.ipynb` in Colab, upload `requirements.txt` and a zipped copy of `dataset/`, and run `!unzip -q dataset.zip -d /content/` so `/content/dataset/` sits beside the notebook.
+2. **Install dependencies** (Colab runs Linux, so PEP 508 Intel Mac pins are skipped automatically):
+   ```python
+   !pip install -q -r requirements.txt
+   !pip install -U -q langchain-google-genai
+   ```
+3. **Configure Gemini BYOK (recommended on Colab — Ollama is not pre-installed):**
+   - Click the **key icon (`Secrets`)** in the left sidebar, add **`GOOGLE_API_KEY`**, and toggle **Notebook access** **ON**.
+   - In the **Configuration** cell, comment out `LLM_PROVIDER = "ollama"` and uncomment `LLM_PROVIDER = "gemini"`.
+   - Uncomment the **Colab-only** cell directly below the Configuration cell so it loads `userdata.get("GOOGLE_API_KEY")`.
+4. **Run:** Click **Runtime → Run all**. (For Colab GPU runtimes, you may optionally set `EMBEDDING_DEVICE = "cuda"` in the Configuration cell; `"cpu"` also works fast on this 10-document dataset.)
+
+*(Reminder: if saving the Colab copy for submission, switch `LLM_PROVIDER` back to `"ollama"` only if required by your grader, and make sure no API key ever appears in cell code or outputs.)*
+
 ---
 
 ## Usage & Reproducible Testing
